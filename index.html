@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>SHARK FINANCE — Controle financeiro em 3 dimensões</title>
+  <meta name="description" content="Experiência 3D interativa da marca Shark Finance. Finanças pessoais local-first, fatura real sem compras de terceiros e criptografia .sfbak no seu dispositivo." />
+  <meta name="theme-color" content="#080a0e" />
+  <link rel="icon" href="./logo-light.png" type="image/png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Space+Grotesk:wght@400;500;600;700&display=swap" />
+  <script type="module" crossorigin src="./assets/index-CEYgEpSt.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-D4k45uau.css">
+</head>
+<body>
+  <!-- Preloader minimalista inspirado em mira vetorial -->
+  <div class="preloader" id="preloader" aria-hidden="true">
+    <div class="preloader-ring preloader-ring-outer"></div>
+    <div class="preloader-ring preloader-ring-inner"></div>
+    <img src="./logo-light.png" alt="" class="preloader-mark" width="54" height="46" />
+    <span class="preloader-label">CARREGANDO MODELO 3D</span>
+  </div>
+
+  <!-- Cena WebGL 3D fixa em tela cheia -->
+  <canvas id="scene-canvas" class="scene-canvas" aria-hidden="true"></canvas>
+
+  <!-- Camada atmosférica do plano inicial (cutting mat arquitetônico) -->
+  <div class="hero-mat" id="hero-mat" aria-hidden="true">
+    <div class="mat-surface-left"></div>
+    <div class="mat-surface-right">
+      <div class="mat-grid"></div>
+      <div class="mat-ruler-x">
+        <span>0</span><span>20</span><span>40</span><span>60</span><span>80</span><span>100</span><span>120</span><span>140</span>
+      </div>
+      <div class="mat-ruler-y">
+        <span>10</span><span>20</span><span>30</span><span>40</span><span>50</span><span>60</span><span>70</span>
+      </div>
+    </div>
+    <div class="mat-vignette"></div>
+  </div>
+
+  <!-- Retículo geométrico da seção 3 (180° flip) -->
+  <div class="reticle-layer" id="reticle-layer" aria-hidden="true">
+    <div class="reticle-square"></div>
+    <div class="reticle-circle"></div>
+    <span class="reticle-tag reticle-tag-tl">REV. 180°</span>
+    <span class="reticle-tag reticle-tag-tr">AES-256-GCM</span>
+    <span class="reticle-tag reticle-tag-bl">PBKDF2 · 250K</span>
+    <span class="reticle-tag reticle-tag-br">ZERO LOGIN</span>
+  </div>
+
+  <!-- Cabeçalho fixo minimalista -->
+  <header class="site-header" id="site-header">
+    <a class="brand-lockup" href="#intro" aria-label="Shark Finance, voltar ao topo">
+      <img src="./logo-light.png" alt="" width="28" height="24" class="brand-dot-logo" />
+      <span class="brand-wordmark">SHARK FINANCE</span>
+    </a>
+
+    <nav class="header-nav" aria-label="Seções principais">
+      <a href="#intro" data-nav="intro">INTRO</a>
+      <a href="#engenharia" data-nav="engenharia">ENGENHARIA</a>
+      <a href="#fatura" data-nav="fatura">FATURA</a>
+      <a href="#estrategia" data-nav="estrategia">ESTRATÉGIA</a>
+      <a href="#versoes" data-nav="versoes">VERSÕES</a>
+      <a href="#contato" data-nav="contato">CONTATO</a>
+    </nav>
+  </header>
+
+  <!-- Aba vertical lateral direita (homenagem à aba ORYZO-1 MODEL) -->
+  <a href="#versoes" class="edge-tab" aria-label="Ir para o configurador de versões do Shark Finance">
+    <span class="edge-tab-dot"></span>
+    <span>SHARK-1 · v0.0.20</span>
+  </a>
+
+  <!-- Scroll Story -->
+  <main class="story">
+    <!-- BEAT 1: HERO (0% - 16%) -->
+    <section class="beat beat-hero" id="intro" data-beat="0">
+      <div class="hero-top">
+        <p class="micro-eyebrow">FEITO PARA O SEU DINHEIRO. CONSTRUÍDO PARA A SUA PRIVACIDADE.</p>
+        <h1 class="hero-display">SHARK</h1>
+      </div>
+
+      <div class="hero-right-note">
+        <p>Projetado para separar sua fatura real, dividir parcelas em centavos e manter cada dado fora de servidores de terceiros.</p>
+      </div>
+
+      <aside class="hero-glass-card">
+        <div class="glass-card-top">
+          <span>SISTEMA LOCAL-FIRST<br />FEITO NO BRASIL<br />SEM SENHA BANCÁRIA.</span>
+        </div>
+        <div class="dotted-rule"></div>
+        <p class="glass-card-bottom">A ferramenta de finanças pessoais mais cuidadosamente obsessiva com privacidade.</p>
+      </aside>
+
+      <div class="hero-bottom-center">
+        <span class="scroll-cue">ROLE PARA EXPLORAR</span>
+      </div>
+
+      <a class="hero-dl-pill" href="https://github.com/daniblend/shark-finance-releases/releases/download/v0.0.20/Shark.Finance.Setup.0.0.20.exe">
+        <span>BAIXAR v0.0.20</span>
+      </a>
+    </section>
+
+    <!-- BEAT 2: MANIFESTO (16% - 36%) -->
+    <section class="beat beat-manifesto" id="manifesto" data-beat="1">
+      <div class="manifesto-left">
+        <p class="micro-eyebrow">ARQUITETURA DE CONTROLE</p>
+        <h2 class="editorial-title">NÃO É SÓ UMA PLANILHA. <em class="serif-italic">É soberania.</em></h2>
+      </div>
+      <div class="manifesto-right">
+        <p class="body-editorial">Enquanto aplicativos comuns pedem sua senha do banco para vender perfil de consumo, o Shark Finance opera em silêncio dentro do seu computador. Você importa o CSV, revisa cada parcela e guarda o backup criptografado onde quiser.</p>
+        <div class="spec-inline">
+          <span>Δfatura = bruta − terceiros</span>
+          <span>100% client-side</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- BEAT 3: 180° FLIP & SEGURANÇA (36% - 58%) -->
+    <section class="beat beat-flip" id="engenharia" data-beat="2">
+      <div class="flip-top-copy">
+        <p class="micro-eyebrow">GIRO DE 180° — LADO INTERNO</p>
+        <h2 class="editorial-giant">
+          <span>TÃO PRIVADO,</span>
+          <em class="serif-italic serif-drift">que fica só seu.</em>
+        </h2>
+      </div>
+
+      <div class="flip-bottom-grid">
+        <div class="flip-stat">
+          <span class="spec-key">CRIPTOGRAFIA</span>
+          <strong class="spec-val tabular-nums">AES-256</strong>
+          <p>Padrão Web Crypto API nativo com derivação PBKDF2 em 250.000 iterações.</p>
+        </div>
+        <div class="flip-stat">
+          <span class="spec-key">CREDENCIAIS</span>
+          <strong class="spec-val tabular-nums">ZERO</strong>
+          <p>Nunca solicitamos senha bancária, token ou código SMS de banco.</p>
+        </div>
+        <div class="flip-stat">
+          <span class="spec-key">PRIMEIRO ACESSO</span>
+          <strong class="spec-val tabular-nums">VAZIO</strong>
+          <p>Sem dados de exemplo embutidos. O app pede sua própria senha logo na abertura.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- BEAT 4: DEMO INTERATIVA FATURA CHEIA VS VOCÊ PAGA (58% - 75%) -->
+    <section class="beat beat-demo" id="fatura" data-beat="3">
+      <div class="demo-panel">
+        <div class="demo-panel-head">
+          <p class="micro-eyebrow">SIMULAÇÃO INTERATIVA EM MEMÓRIA</p>
+          <h2 class="editorial-title">Fatura cheia <em class="serif-italic">vs. você paga.</em></h2>
+          <p class="demo-sub">Alterne qualquer item abaixo entre seu gasto e compra de terceiro. O cálculo acontece ao vivo sem salvar nada.</p>
+        </div>
+
+        <div class="demo-rows" id="demo-rows"></div>
+
+        <div class="dotted-rule"></div>
+
+        <div class="demo-totals" aria-live="polite">
+          <div>
+            <span class="spec-key">FATURA CHEIA</span>
+            <strong class="total-num tabular-nums" id="total-full">R$ 0,00</strong>
+          </div>
+          <div>
+            <span class="spec-key">A RECEBER</span>
+            <strong class="total-num total-pos tabular-nums" id="total-rec">R$ 0,00</strong>
+          </div>
+          <div>
+            <span class="spec-key">VOCÊ PAGA</span>
+            <strong class="total-num total-accent tabular-nums" id="total-pay">R$ 0,00</strong>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BEAT 5: PROJEÇÃO DE OBJETIVO E RESULTADO DA ESTRATÉGIA (referência real ao Shark Finance) -->
+    <section class="beat beat-strategy" id="estrategia" data-beat="4">
+      <div class="strategy-panel">
+        <div class="demo-panel-head">
+          <p class="micro-eyebrow">SIMULADOR DE OBJETIVO · JUROS COMPOSTOS</p>
+          <h2 class="editorial-title">Projeção de meta <em class="serif-italic">e estratégia.</em></h2>
+          <p class="demo-sub">No aplicativo você acompanha o resultado real descontando inflação e imposto de renda regressivo, com taxas públicas do Banco Central sem expor sua carteira.</p>
+        </div>
+
+        <div class="strategy-controls">
+          <label class="strat-field">
+            <span class="strat-head"><span>APORTE INICIAL</span><strong class="tabular-nums" id="st-out-init">R$ 10.000</strong></span>
+            <input type="range" id="st-init" min="0" max="100000" step="1000" value="10000" />
+          </label>
+          <label class="strat-field">
+            <span class="strat-head"><span>APORTE MENSAL</span><strong class="tabular-nums" id="st-out-monthly">R$ 1.200</strong></span>
+            <input type="range" id="st-monthly" min="100" max="10000" step="100" value="1200" />
+          </label>
+          <label class="strat-field">
+            <span class="strat-head"><span>RENTABILIDADE A.A.</span><strong class="tabular-nums" id="st-out-rate">11,0%</strong></span>
+            <input type="range" id="st-rate" min="2" max="20" step="0.5" value="11" />
+          </label>
+          <label class="strat-field">
+            <span class="strat-head"><span>INFLAÇÃO (IPCA A.A.)</span><strong class="tabular-nums" id="st-out-inf">4,5%</strong></span>
+            <input type="range" id="st-inf" min="0" max="10" step="0.5" value="4.5" />
+          </label>
+          <label class="strat-field">
+            <span class="strat-head"><span>PRAZO</span><strong class="tabular-nums" id="st-out-years">10 anos</strong></span>
+            <input type="range" id="st-years" min="1" max="30" step="1" value="10" />
+          </label>
+          <label class="strat-field">
+            <span class="strat-head"><span>OBJETIVO (META)</span><strong class="tabular-nums" id="st-out-goal">R$ 250.000</strong></span>
+            <input type="range" id="st-goal" min="20000" max="1500000" step="10000" value="250000" />
+          </label>
+        </div>
+
+        <label class="strat-check">
+          <input type="checkbox" id="st-ir" checked />
+          <span>Descontar IR regressivo nos juros (15% a 22,5%)</span>
+        </label>
+
+        <div class="dotted-rule"></div>
+
+        <div class="strategy-results" aria-live="polite">
+          <div>
+            <span class="spec-key">TOTAL INVESTIDO</span>
+            <strong class="strat-num tabular-nums" id="st-res-invested">R$ 0,00</strong>
+          </div>
+          <div>
+            <span class="spec-key">JUROS LÍQUIDOS</span>
+            <strong class="strat-num total-pos tabular-nums" id="st-res-interest">R$ 0,00</strong>
+          </div>
+          <div>
+            <span class="spec-key">MONTANTE LÍQUIDO</span>
+            <strong class="strat-num total-accent tabular-nums" id="st-res-net">R$ 0,00</strong>
+          </div>
+          <div>
+            <span class="spec-key">PODER REAL (HOJE)</span>
+            <strong class="strat-num tabular-nums" id="st-res-real">R$ 0,00</strong>
+          </div>
+        </div>
+
+        <div class="strategy-verdict" id="st-verdict"></div>
+
+        <div class="goal-bar" aria-hidden="true">
+          <div class="goal-bar-fill" id="st-bar-fill"></div>
+        </div>
+
+        <svg class="strat-chart" id="st-chart" viewBox="0 0 600 175" role="img" aria-label="Curva de projeção de juros compostos até o objetivo"></svg>
+      </div>
+    </section>
+
+    <!-- BEAT 6: CONFIGURADOR 3D DE VERSÕES (75% - 90%) -->
+    <section class="beat beat-config" id="versoes" data-beat="5">
+      <div class="config-header">
+        <p class="micro-eyebrow">MODELO SHARK-1 · RELEASE OFICIAL</p>
+        <h2 class="editorial-title">ESCOLHA SEU <em class="serif-italic">Shark.</em></h2>
+      </div>
+
+      <div class="config-pills" role="tablist" aria-label="Versões do Shark Finance">
+        <button type="button" role="tab" class="tier-pill is-active" data-tier="windows" aria-selected="true">WINDOWS v0.0.20</button>
+        <button type="button" role="tab" class="tier-pill" data-tier="web" aria-selected="false">WEB / PWA</button>
+        <button type="button" role="tab" class="tier-pill" data-tier="sync" aria-selected="false">PC + IPHONE</button>
+      </div>
+
+      <div class="config-stage-info" id="config-stage-info">
+        <div class="config-col config-col-left">
+          <span class="spec-key" id="tier-material">ACABAMENTO: OURO CUNHADO 24K</span>
+          <p id="tier-desc">Instalador desktop limpo (152 MB) para Windows 10/11. Base criptografada local, cofre .sfbak e zero credenciais privadas embutidas.</p>
+        </div>
+        <div class="config-col config-col-right">
+          <a class="cta-solid" id="tier-cta" href="https://github.com/daniblend/shark-finance-releases/releases/download/v0.0.20/Shark.Finance.Setup.0.0.20.exe">
+            BAIXAR INSTALADOR (.EXE)
+          </a>
+          <span class="sha-mini tabular-nums" id="tier-meta">SHA-256: 18E45BE1...7868</span>
+        </div>
+      </div>
+
+      <div class="spec-table">
+        <div class="spec-cell">
+          <span class="spec-key">CAMADAS 3D</span>
+          <strong id="spec-stack">1 módulo local</strong>
+        </div>
+        <div class="spec-cell">
+          <span class="spec-key">BACKUP</span>
+          <strong>.sfbak (AES-GCM)</strong>
+        </div>
+        <div class="spec-cell">
+          <span class="spec-key">SENHA BANCÁRIA</span>
+          <strong>Nunca solicitada</strong>
+        </div>
+        <div class="spec-cell">
+          <span class="spec-key">PREÇO</span>
+          <strong class="tabular-nums">R$ 0,00</strong>
+        </div>
+      </div>
+    </section>
+
+    <!-- BEAT 6: FINALE (90% - 100%) -->
+    <footer class="beat beat-footer" id="contato" data-beat="6">
+      <div class="footer-top">
+        <p class="micro-eyebrow">SHARK FINANCE · PROJETO LOCAL-FIRST</p>
+        <h2 class="footer-headline">Controle real para quem não entrega <em class="serif-italic">o próprio dinheiro.</em></h2>
+      </div>
+
+      <div class="dotted-rule"></div>
+
+      <div class="footer-grid">
+        <div class="footer-copy-box">
+          <span class="spec-key">LINK DA RELEASE OFICIAL</span>
+          <div class="copy-line">
+            <code id="release-url">github.com/daniblend/shark-finance-releases</code>
+            <button type="button" class="btn-dashed" id="btn-copy-url">COPIAR URL</button>
+          </div>
+          <span class="copy-toast" id="copy-toast" aria-live="polite"></span>
+        </div>
+
+        <div class="footer-links-col">
+          <a href="https://github.com/daniblend/shark-finance-releases/releases/tag/v0.0.20" target="_blank" rel="noopener noreferrer">RELEASE v0.0.20</a>
+          <button type="button" class="footer-link-btn" data-open="dlg-privacy">PRIVACIDADE (LGPD)</button>
+          <button type="button" class="footer-link-btn" data-open="dlg-security">SEGURANÇA &amp; SHA-256</button>
+          <button type="button" class="footer-link-btn" data-open="dlg-terms">TERMOS DE USO</button>
+        </div>
+      </div>
+
+      <p class="footer-legal">Shark Finance é um software pessoal de organização financeira local-first. Não é banco, instituição de pagamento, corretora ou consultoria de investimentos registrada na CVM.</p>
+    </footer>
+  </main>
+
+  <!-- Modais nativos <dialog> -->
+  <dialog class="modal" id="dlg-privacy">
+    <div class="modal-head">
+      <h3>Política de Privacidade (LGPD)</h3>
+      <button type="button" class="modal-close" data-close>FECHAR</button>
+    </div>
+    <p>Em conformidade com a Lei 13.709/2018 (LGPD), o Shark Finance adota arquitetura local-first. No uso padrão, nenhum extrato CSV, transação ou saldo sai do seu computador ou navegador.</p>
+    <p>A sincronização opcional entre PC e iPhone usa criptografia ponta a ponta (AES-256-GCM) em região brasileira (southamerica-east1, São Paulo). Este site não utiliza cookies de rastreamento.</p>
+  </dialog>
+
+  <dialog class="modal" id="dlg-security">
+    <div class="modal-head">
+      <h3>Segurança &amp; Verificação SHA-256</h3>
+      <button type="button" class="modal-close" data-close>FECHAR</button>
+    </div>
+    <p><strong>Versão:</strong> Shark Finance v0.0.20 (build limpa de <code>shark-finance-rust</code>, 152,5 MB, sem dados pessoais ou configurações privadas embutidas).</p>
+    <p><strong>SHA-256 oficial:</strong><br /><code>18E45BE12EAAFB535BB537D1B97BEBE4A7A775A40C4422ED9331F9813A587868</code></p>
+    <p>No primeiro acesso sem backup local, o aplicativo inicia vazio e solicita a criação de uma senha local (mínimo de 8 caracteres).</p>
+  </dialog>
+
+  <dialog class="modal" id="dlg-terms">
+    <div class="modal-head">
+      <h3>Termos de Uso</h3>
+      <button type="button" class="modal-close" data-close>FECHAR</button>
+    </div>
+    <p>O Shark Finance é uma ferramenta de organização financeira pessoal. Cabe ao usuário validar dados importados via CSV e guardar com segurança a senha dos backups criptografados .sfbak (não há recuperação de senha perdida).</p>
+  </dialog>
+
+</body>
+</html>
